@@ -36,11 +36,11 @@ void *funcao_da_thread(void *arg) {
         else pt_spinlock_lock(ctx->spinlock);
         
         /* Seção crítica */
-        (*(ctx->contador_global))++;
-        if (ctx->tipo_duracao == 1) simular_trabalho(1.0);
-        else if (ctx->tipo_duracao == 2) simular_trabalho(100.0);
+        (*(ctx->contador_global))++;/* trabalho mínimo caso 0 */
+        if (ctx->tipo_duracao == 1) simular_trabalho(1.0);/* trabalho médio caso 1 */
+        else if (ctx->tipo_duracao == 2) simular_trabalho(100.0);/* trabalho máximo caso 2 */
         
-        /* Solta o lock*/
+        /* decide qual lock irá soltar(depende de qual pegou para entrar) */
         if (ctx->tipo_lock == 0) pt_mutex_unlock(ctx->mutex);
         else pt_spinlock_unlock(ctx->spinlock);
     }
