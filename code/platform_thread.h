@@ -1,14 +1,19 @@
 #ifndef PLATFORM_THREAD_H
 #define PLATFORM_THREAD_H
 
+// bibliotecas da revisão base moderna c11 
 #include <stdatomic.h>
 #include <stddef.h>
 
-#if defined(_WIN32)
+// bloco de decisão para capturar suporte a API especifica do ambiente em tempo de compilação, neste caso ou win32 ou POSIX.
+// API's de criação nativas de thread e mutex entre estes dois macros são diferentes.
+#if defined(_WIN32) 
 #include <windows.h>
 typedef struct {
-  HANDLE handle;
-  void *ctx;
+  HANDLE handle; // ponteiro opaco/identificador numérico da api do windows, representa a utilização de um recurso do kernel. 
+// Se a função retorna um tipo HANDLE, na maioria das vezes, está referindo-se a um recurso do kernel(threads, processos,
+// arquivos, eventos, mutexes nativos e sockets de redes).
+  void *ctx; // contexto da thread/HANDLE
 } pt_thread_t;
 
 typedef struct {
@@ -28,6 +33,7 @@ typedef struct {
 
 #endif
 
+// as implementações correspondentes ao spinlock estão fora do bloco pois são iguais para win32 e POSIX.
 typedef void *(*pt_thread_func_t)(void *arg);
 typedef struct {
   atomic_flag locked;
