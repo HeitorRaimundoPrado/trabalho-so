@@ -20,5 +20,9 @@ typedef struct {
     
 } ContextoThread;
 
-void* funcao_da_thread(void* arg); // Protótipo da função da thread.
+// Protótipos das funções
+void *funcao_da_thread(void *arg);
+double obter_tempo_atual(void);
+void simular_trabalho(double microssegundos);
+
 #endif
