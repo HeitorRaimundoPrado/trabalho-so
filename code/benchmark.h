@@ -5,13 +5,18 @@
 typedef struct {
     int id_thread;            
     int iteracoes_por_thread; 
-    int tipo_lock;// 0 = mutex, 1 = spinlock.   
-    // Ponteiros para os locks(você só vai usar um deles por vez).
+    int tipo_lock;// 0 = mutex, 1 = spinlock. 
+
+    // Ponteiros para os locks(você só vai usar um deles por vez):
+
     pt_mutex_t *mutex;
     pt_spinlock_t *spinlock; 
-    // Controle da Duração da Seção Crítica.
-    int tipo_duracao;         // 0 = Curta, 1 = Média (1us), 2 = Longa (100us).
-    long *contador_global;    // O contador que será incrementado na seção crítica.
+
+    // Controle da Duração da Seção Crítica:
+
+    int tipo_duracao; // 0 = Curta(não tem trabalho significativo, apenas incrementa contador), 1 = Média (1 microssegundo),
+    // 2 = Longa (100 microssegundos).
+    long *contador_global; // O contador que será incrementado na seção crítica.
     
 } ContextoThread;
 
