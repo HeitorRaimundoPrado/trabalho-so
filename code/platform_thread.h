@@ -34,7 +34,8 @@ typedef struct {
 #endif
 
 // as implementações correspondentes ao spinlock estão fora do bloco pois são iguais para win32 e POSIX.
-typedef void *(*pt_thread_func_t)(void *arg);
+typedef void *(*pt_thread_func_t)(void *arg);// ponteiro para função(função que a thread executa). recebe *void(ponteiro genérico),
+// retorna *void(ponteiro genérico). Contrato.
 typedef struct {
   atomic_flag locked;
 } pt_spinlock_t;
