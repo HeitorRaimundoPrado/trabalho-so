@@ -20,7 +20,7 @@ double obter_tempo_atual(void) {
 void simular_trabalho(double microssegundos) {
     double segundos_alvo = microssegundos / 1000000.0; /* passa para micro, 10^-6*/
     double inicio = obter_tempo_atual();
-    volatile double x = 0; 
+    volatile double x = 0; /* caso compilado com -02(otimização), volatile avisa o compilador para tratar normalmente essa seção */
     
     while ((obter_tempo_atual() - inicio) < segundos_alvo) { /* loop até concluir meta de duracao_thread.*/
         x += 1.0; 
