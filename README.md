@@ -5,13 +5,42 @@
 - Heitor Raimundo Domingues Pereira do Prado
 - Victor Augusto Arantes Borges
 
-## Passos para reprodução do experimento
+## Estrutura do repositório
 
-Para reproduzir o experimento basta compilar o código na plataforma desejada
-`$ gcc benchmark.c platform_thread.c teste.c -o teste`
+* `code/` — Biblioteca multiplataforma (`platform_thread.h` e `platform_thread.c`)
+* `testes/` — Código de teste/benchmark (`teste.c` e demais arquivos `.c`/`.h` associados)
+* `dados/` — Arquivos CSV brutos das execuções
+* `experimentos/` — Scripts de análise e geração de gráficos
+* `video/` — Vídeo da apresentação/demonstração
 
-E executar o arquivo resultante da compilação
-`$ ./teste`
+## Como compilar e rodar
 
+### Linux (GCC / POSIX)
 
-Será produzido um arquivo chamado `resultados_benchmark.csv` com os dados do experimento
+Na raiz do repositório:
+
+```bash
+gcc -std=c11 -O2 -Wall -Wextra -Icode -Itestes code/platform_thread.c testes/*.c -o testes/benchmark -pthread
+./testes/benchmark
+
+```
+
+### Windows (MinGW-w64 / Win32 nativo)
+
+No Prompt de Comando ou PowerShell, na raiz do repositório:
+
+```bat
+gcc -std=c11 -O2 -Wall -Wextra -Icode -Itestes code\platform_thread.c testes\*.c -o testes\benchmark.exe
+testes\benchmark.exe
+
+```
+
+### Análise dos resultados (Python)
+
+Com os CSVs em `dados/` (ou ajustando o caminho no script):
+
+```bash
+python3 -m pip install matplotlib pandas
+python3 experimentos/gerar_metricas.py
+python3 experimentos/gerar_graficos.py
+```
